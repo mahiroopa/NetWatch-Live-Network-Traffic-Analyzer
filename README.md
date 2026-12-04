@@ -18,7 +18,11 @@ The project helps users understand network traffic, monitor data transfer speeds
 
 ## Dashboard Preview
 
+### Main Dashboard
 ![NetWatch Dashboard](screenshots/dashboard.png)
+
+### Live Network Activity
+![Network Activity](screenshots/dashboard-activity.png)
 
 ## Technologies Used
 
@@ -127,8 +131,4 @@ Through this project, I gained practical experience in:
 - Packet filtering based on protocols.
 - Improved network monitoring and reporting.
 
-## Author
-
-Mahi Roopa
-B.Tech – Computer and Communication Engineering
 GitHub: https://github.com/mahiroopa
