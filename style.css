@@ -1,0 +1,228 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0b1120;
+    color: #e2e8f0;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    background: #111c30;
+    padding: 22px 35px;
+    border-bottom: 1px solid #26354d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    color: #38bdf8;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: #94a3b8;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    padding: 20px 25px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 28px 0 18px;
+    color: #f1f5f9;
+}
+
+/* STATISTICS CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.card {
+    background: #111c30;
+    border: 1px solid #26354d;
+    border-radius: 10px;
+    padding: 16px;
+    min-width: 0;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: #38bdf8;
+}
+
+.card h3 {
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #38bdf8;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* MONITORING CONTROLS */
+
+.monitor-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.monitor-controls button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+#startBtn {
+    background-color: #16a34a;
+}
+
+#stopBtn {
+    background-color: #dc2626;
+}
+
+.monitor-controls button:hover {
+    opacity: 0.85;
+}
+
+.monitor-controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#monitorStatus {
+    font-weight: bold;
+    color: #22c55e;
+}
+
+/* CHART LAYOUT */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    align-items: stretch;
+}
+
+.charts-grid .card {
+    padding: 15px;
+    height: 300px;
+    min-height: 0;
+}
+
+.charts-grid canvas {
+    width: 100% !important;
+    height: 220px !important;
+    max-height: 220px;
+}
+
+/* GENERAL CANVAS */
+
+canvas {
+    max-width: 100%;
+}
+
+/* RECENT ACTIVITY TABLE */
+
+#activity {
+    width: 100%;
+    margin-top: 5px;
+    border-collapse: collapse;
+    background: #111c30;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#activity th,
+#activity td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid #26354d;
+    font-size: 13px;
+}
+
+#activity th {
+    color: #38bdf8;
+    background: #17253c;
+    font-weight: 600;
+}
+
+#activity td {
+    color: #cbd5e1;
+}
+
+#activity tr:hover td {
+    background: #17253c;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 18px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #activity {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
